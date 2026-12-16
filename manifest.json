@@ -1,0 +1,113 @@
+{
+  "manifest_version": 2,
+  "name": "Optional AI Overview",
+  "version": "1.0.0",
+  "description": "Google searches skip AI Overviews by default (udm=14, so the AI is never asked). Click a button to re-run a search with the AI Overview when you want it.",
+  "homepage_url": "https://github.com/IsaacJCarnes/Optional-AI-Overview",
+  "icons": {
+    "48": "icons/icon48.png",
+    "96": "icons/icon96.png"
+  },
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "storage",
+    "*://www.google.com/search*",
+    "*://www.google.ca/search*",
+    "*://www.google.co.uk/search*",
+    "*://www.google.com.au/search*",
+    "*://www.google.co.nz/search*",
+    "*://www.google.ie/search*",
+    "*://www.google.co.in/search*",
+    "*://www.google.co.za/search*",
+    "*://www.google.de/search*",
+    "*://www.google.fr/search*",
+    "*://www.google.es/search*",
+    "*://www.google.it/search*",
+    "*://www.google.nl/search*",
+    "*://www.google.be/search*",
+    "*://www.google.ch/search*",
+    "*://www.google.at/search*",
+    "*://www.google.se/search*",
+    "*://www.google.no/search*",
+    "*://www.google.dk/search*",
+    "*://www.google.fi/search*",
+    "*://www.google.pl/search*",
+    "*://www.google.pt/search*",
+    "*://www.google.com.br/search*",
+    "*://www.google.com.mx/search*",
+    "*://www.google.com.ar/search*",
+    "*://www.google.co.jp/search*",
+    "*://www.google.co.kr/search*",
+    "*://www.google.com.sg/search*",
+    "*://www.google.com.hk/search*",
+    "*://www.google.com.tw/search*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.google.com/search*",
+        "*://www.google.ca/search*",
+        "*://www.google.co.uk/search*",
+        "*://www.google.com.au/search*",
+        "*://www.google.co.nz/search*",
+        "*://www.google.ie/search*",
+        "*://www.google.co.in/search*",
+        "*://www.google.co.za/search*",
+        "*://www.google.de/search*",
+        "*://www.google.fr/search*",
+        "*://www.google.es/search*",
+        "*://www.google.it/search*",
+        "*://www.google.nl/search*",
+        "*://www.google.be/search*",
+        "*://www.google.ch/search*",
+        "*://www.google.at/search*",
+        "*://www.google.se/search*",
+        "*://www.google.no/search*",
+        "*://www.google.dk/search*",
+        "*://www.google.fi/search*",
+        "*://www.google.pl/search*",
+        "*://www.google.pt/search*",
+        "*://www.google.com.br/search*",
+        "*://www.google.com.mx/search*",
+        "*://www.google.com.ar/search*",
+        "*://www.google.co.jp/search*",
+        "*://www.google.co.kr/search*",
+        "*://www.google.com.sg/search*",
+        "*://www.google.com.hk/search*",
+        "*://www.google.com.tw/search*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
+    "default_icon": {
+      "48": "icons/icon48.png"
+    },
+    "default_title": "Optional AI Overview",
+    "default_popup": "popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "optional-ai-overview@isaacjcarnes",
+      "update_url": "https://raw.githubusercontent.com/IsaacJCarnes/Optional-AI-Overview/main/updates.json",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

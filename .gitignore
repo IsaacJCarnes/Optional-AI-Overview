@@ -1,0 +1,15 @@
+# Packaged builds (upload these to GitHub Releases, don't commit them)
+*.xpi
+*.zip
+web-ext-artifacts/
+
+# AMO signing credentials
+.env
+.web-extrc*
+web-ext-config.*
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

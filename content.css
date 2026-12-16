@@ -1,0 +1,27 @@
+.aiod-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 8px 0;
+  padding: 8px 14px;
+  max-width: 652px;
+  margin-left: max(16px, calc(var(--center-abs-margin, 180px)));
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 10px;
+  font: 14px/1.4 arial, sans-serif;
+  color: inherit;
+  background: rgba(128, 128, 128, 0.08);
+}
+.aiod-bar span { opacity: 0.8; flex: 1; }
+.aiod-btn {
+  cursor: pointer;
+  padding: 6px 14px;
+  border: 1px solid #1a73e8;
+  border-radius: 18px;
+  background: #1a73e8;
+  color: #fff;
+  font: 500 14px arial, sans-serif;
+  white-space: nowrap;
+}
+.aiod-btn:hover { background: #1765cc; }
+.aiod-btn:disabled { opacity: 0.6; cursor: default; }
