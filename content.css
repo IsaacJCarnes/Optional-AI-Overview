@@ -27,3 +27,25 @@
 }
 .aiod-btn:hover { background: #1765cc; }
 .aiod-btn:disabled { opacity: 0.6; cursor: default; }
+
+/* Mobile: one slim line under the search tabs */
+.aiod-bar.aiod-bar--mobile {
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 6px 12px;
+  max-width: none;
+  padding: 4px 4px 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+.aiod-bar--mobile span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aiod-bar--mobile .aiod-btn {
+  padding: 5px 12px;
+  font-size: 13px;
+}

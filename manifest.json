@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Optional AI Overview",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Google searches skip AI Overviews by default (udm=14, so the AI is never asked). Click a button to re-run a search with the AI Overview when you want it.",
   "homepage_url": "https://github.com/IsaacJCarnes/Optional-AI-Overview",
   "icons": {
