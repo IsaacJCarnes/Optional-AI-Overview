@@ -3,20 +3,22 @@
 # Run it with build-release.bat (double-click), or from PowerShell.
 
 $ErrorActionPreference = 'Stop'
-$root = $PSScriptRoot
-Set-Location $root
+# This script lives in scripts\. The extension itself is in src\, and the
+# zip goes into releases\ at the top of the repo.
+$root = Split-Path -Parent $PSScriptRoot
+$src  = Join-Path $root 'src'
+Set-Location $src
 
-# Files and folders that go into the extension. README, LICENSE,
-# updates.json and the build scripts are left out on purpose.
+# Files and folders (inside src\) that go into the extension.
 $files   = @('manifest.json', 'background.js', 'content.js', 'content.css', 'popup.html', 'popup.js')
 $folders = @('icons')
 
 foreach ($p in $files + $folders) {
-  if (-not (Test-Path $p)) { throw "Missing $p - nothing was zipped." }
+  if (-not (Test-Path $p)) { throw "Missing src\$p - nothing was zipped." }
 }
 
 $version = (Get-Content -Raw 'manifest.json' | ConvertFrom-Json).version
-if (-not $version) { throw 'Could not read "version" from manifest.json.' }
+if (-not $version) { throw 'Could not read "version" from src\manifest.json.' }
 
 $outDir = Join-Path $root 'releases'
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
@@ -35,11 +37,11 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 # forward slashes or Mozilla's validator rejects the upload.
 $entries = @()
 foreach ($f in $files) {
-  $entries += [pscustomobject]@{ Path = (Join-Path $root $f); Name = $f }
+  $entries += [pscustomobject]@{ Path = (Join-Path $src $f); Name = $f }
 }
 foreach ($d in $folders) {
-  Get-ChildItem -Path (Join-Path $root $d) -Recurse -File | ForEach-Object {
-    $rel = $_.FullName.Substring($root.Length).TrimStart('\', '/').Replace('\', '/')
+  Get-ChildItem -Path (Join-Path $src $d) -Recurse -File | ForEach-Object {
+    $rel = $_.FullName.Substring($src.Length).TrimStart('\', '/').Replace('\', '/')
     $entries += [pscustomobject]@{ Path = $_.FullName; Name = $rel }
   }
 }
