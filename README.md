@@ -59,7 +59,8 @@ The extension collects no data and talks to no server besides Google.
 ```
 manifest.json   Extension settings, permissions and the Google domains covered
 updates.json    Tells installed copies where to find new versions
-build-release.bat  Windows script that zips the extension into releases/
+build-release.bat  Double-click on Windows to zip the extension into releases/
+build-release.ps1  The packaging script that build-release.bat runs
 background.js   Rewrites searches to skip the AI Overview
 content.js      Adds the "Show AI Overview" button
 content.css     Styles for the button bar
