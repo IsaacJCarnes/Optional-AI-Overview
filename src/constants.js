@@ -1,0 +1,6 @@
+const FILTER_NAME = "udm";
+const FILTER_TARGET = "14";
+const PREPEND_TARGET = "appbar";
+const MOBILE_SIZE = "767";
+
+export { FILTER_NAME, FILTER_TARGET, PREPEND_TARGET, MOBILE_SIZE}
