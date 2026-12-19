@@ -29,6 +29,20 @@
 .aiod-btn:disabled { opacity: 0.6; cursor: default; }
 
 /* Mobile: one slim line under the search tabs */
+@keyframes mobileGrow {
+  from {max-height: 0px;}
+  to {max-height: 50px;}
+}
+
+.aiod-bar-mobile-holder {
+  height: fit-content;
+  max-height: 0px;  
+  animation-name: mobileGrow;
+  animation-duration: 0.5s;
+  animation-fill-mode: forwards;
+  overflow: hidden;
+}
+
 .aiod-bar.aiod-bar--mobile {
   flex-wrap: nowrap;
   gap: 8px;

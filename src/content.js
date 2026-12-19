@@ -45,11 +45,15 @@
   }
 
   function placeBeforeAppbar() {
+
     const appbar = document.getElementById("appbar");
-    if (!appbar || !appbar.parentNode) return false;
+    if (!appbar || !appbar.parentNode) return false;    
+    const holder = document.createElement("div");
+    holder.classList.add("aiod-bar-mobile-holder");
     bar.classList.add("aiod-bar--mobile");
     bar.querySelector("span").textContent = "No AI Overview";
-    appbar.parentNode.insertBefore(bar, appbar);
+    holder.append(bar)
+    appbar.parentNode.insertBefore(holder, appbar);
     return true;
   }
 
