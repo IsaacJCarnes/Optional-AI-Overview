@@ -35,12 +35,19 @@
 }
 
 .aiod-bar-mobile-holder {
+  background: #ffffff;
   height: fit-content;
   max-height: 0px;  
   animation-name: mobileGrow;
   animation-duration: 0.5s;
   animation-fill-mode: forwards;
   overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .aiod-bar-mobile-holder {
+    background: #22242a;
+  }
 }
 
 .aiod-bar.aiod-bar--mobile {
